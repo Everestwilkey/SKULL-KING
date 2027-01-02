@@ -19,11 +19,24 @@ class Game:
         for number in range(self.person_count):
             name = input("Enter name: ")
             self.players.append(Player(name))
+    def setbets(self):
+        for player in self.players:
+            try:
+                bet = int(input("Enter the number you want to bet: "))
+                player.bet = bet
+                continue
+            except ValueError:
+                print("Invalid input. please enter a number")
+    
+    def game_round(self):
+        self.setbets(self)
+        
 
     def __init__(self):
         self.set_up_number_of_players()
         self.create_all_players()
-
+      
+        
     
 class Player:
     def __init__(self, name):
