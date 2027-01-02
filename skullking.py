@@ -38,6 +38,23 @@ class Game:
 
     # this is how to account for who won and made there bets
     def bet_accounting(self):
+        for player in self.players:
+            won = int(input(f"enter how many bets {player.name} win: "))
+            if won == player.bet:
+                player.total += (won * 20)
+                print(player.total)
+                continue
+            else:
+                  # there is a bug here that needs to be fixed because if the player bet 1 and won 0 it will subtract 10 from the total but if they bet 0 and won 1 it will add 10 to the total.
+                  if player.bet == 0:
+                    player.total -= (10 * (player.bet))
+                    print(player.bet - won)
+                    print(player.total)
+                    continue
+                  player.total -= (10 * (won - player.bet))
+                  print(player.bet - won)
+                  print(player.total)
+                  continue
     
     #this is the higher level function to run one round    
     def game_round(self):
@@ -47,6 +64,8 @@ class Game:
     def __init__(self):
         self.set_up_number_of_players()
         self.create_all_players()
+        self.set_bets()
+        self.bet_accounting()
       
         
 # TODO move this to new file   
